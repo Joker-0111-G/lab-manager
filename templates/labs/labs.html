@@ -1,0 +1,69 @@
+{{ define "labs/labs.html" }}
+{{ template "header" . }}
+
+<div class="row">
+    <div class="col-md-8">
+        <h2>实验室列表</h2>
+        <div class="list-group">
+            {{ range .Labs }}
+            <a href="/labs/{{.ID}}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-1">{{ .Name }} ({{ .LabNo }})</h5>
+                    <small>容量: {{ .Capacity }} | 地点: {{ .Location }}</small>
+                </div>
+                <span class="badge bg-primary rounded-pill">查看详情</span>
+            </a>
+            {{ end }}
+        </div>
+    </div>
+    
+    <!-- AI 侧边栏 -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">AI 智能助手</div>
+            <div class="card-body">
+                <div id="chat-box" style="height: 200px; overflow-y: scroll; border:1px solid #ddd; padding:5px; margin-bottom:10px;">
+                    <p class="text-muted">您可以问我: "我想预约周五下午的机房"</p>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="ai-input" class="form-control" placeholder="输入需求...">
+                    <button class="btn btn-info" onclick="askAI()">发送</button>
+                </div>
+            </div>
+        </div>
+
+        {{ if eq .Role "admin" }}
+        <div class="card mt-4">
+            <div class="card-header">添加实验室</div>
+            <div class="card-body">
+                <form action="/labs" method="POST">
+                    <input type="text" name="lab_no" class="form-control mb-2" placeholder="编号 (如 302)">
+                    <input type="text" name="name" class="form-control mb-2" placeholder="名称">
+                    <input type="number" name="capacity" class="form-control mb-2" placeholder="容量">
+                    <button class="btn btn-success w-100">添加</button>
+                </form>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</div>
+
+<script>
+async function askAI() {
+    const input = document.getElementById('ai-input').value;
+    const box = document.getElementById('chat-box');
+    box.innerHTML += `<div><strong>我:</strong> ${input}</div>`;
+    
+    const res = await fetch('/ai/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({prompt: input})
+    });
+    const data = await res.json();
+    box.innerHTML += `<div class="text-success"><strong>AI:</strong> ${data.reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+}
+</script>
+
+{{ template "footer" . }}
+{{ end }}

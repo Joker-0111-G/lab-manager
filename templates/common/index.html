@@ -1,0 +1,84 @@
+{{ define "index.html" }}
+{{ template "header" . }}
+
+<!-- Hero 区域：首屏视觉中心 -->
+<div class="px-4 py-5 my-5 text-center bg-light rounded-4 shadow-sm border">
+    <!-- 顶部大图标 -->
+    <div class="mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle" style="width: 80px; height: 80px;">
+            <i class="bi bi-pc-display-horizontal" style="font-size: 2.5rem;"></i>
+        </div>
+    </div>
+    
+    <h1 class="display-5 fw-bold text-body-emphasis">高校计算机实验室管理平台</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4 text-muted">
+            全流程数字化管理，支持座位可视化预约、AI 智能助手咨询以及多角色审批流。
+            为师生提供高效、透明、便捷的实验室资源服务。
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/auth/login" class="btn btn-primary btn-lg px-4 gap-3 rounded-pill">
+                <i class="bi bi-box-arrow-in-right me-2"></i>立即登录
+            </a>
+            <a href="/auth/register" class="btn btn-outline-secondary btn-lg px-4 rounded-pill">
+                <i class="bi bi-person-plus me-2"></i>注册账号
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Feature 区域：核心功能展示 -->
+<div class="container px-4 py-2" id="featured-3">
+    <h2 class="pb-2 border-bottom text-center mb-5 text-secondary small text-uppercase tracking-wide">核心功能亮点</h2>
+    
+    <div class="row g-4 py-2 row-cols-1 row-cols-lg-3">
+        <!-- 功能 1 -->
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm hover-effect">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success fs-2 mb-3 rounded-3" style="width: 64px; height: 64px;">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h3 class="fs-4 fw-bold">可视化预约</h3>
+                    <p class="text-muted">告别繁琐的纸质登记。支持按时段、按座位进行可视化选座，实时查看实验室空闲状态，避免冲突。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 功能 2 -->
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm hover-effect">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon d-inline-flex align-items-center justify-content-center bg-info bg-opacity-10 text-info fs-2 mb-3 rounded-3" style="width: 64px; height: 64px;">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <h3 class="fs-4 fw-bold">AI 智能助手</h3>
+                    <p class="text-muted">内嵌大模型对话助手，支持自然语言查询。输入“我想预约周五下午的机房”，AI 将为您自动推荐。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 功能 3 -->
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm hover-effect">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning fs-2 mb-3 rounded-3" style="width: 64px; height: 64px;">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h3 class="fs-4 fw-bold">权限与审批</h3>
+                    <p class="text-muted">完善的 RBAC 权限系统。教师可批量预约，管理员在线审批并发送邮件通知，全流程留痕可追溯。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 底部版权/统计 -->
+<div class="container mt-5 mb-4">
+    <div class="text-center text-muted border-top pt-3">
+        <small>&copy; 2025 Lab Management System · Powered by Go & Gin</small>
+    </div>
+</div>
+
+{{ template "footer" . }}
+{{ end }}

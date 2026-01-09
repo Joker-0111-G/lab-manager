@@ -1,0 +1,74 @@
+{{ define "auth/login.html" }}
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 0vh;">
+        <div class="col-md-5 col-lg-4">
+            <!-- 头部 Logo 或标题区域 -->
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-primary">Lab Manager</h2>
+                <p class="text-muted">高校计算机实验室管理平台</p>
+            </div>
+
+            <!-- 登录卡片 -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <h4 class="card-title text-center mb-4 fw-bold">账号登录</h4>
+
+                    <!-- 错误提示 -->
+                    {{ if .Error }}
+                    <div class="alert alert-danger d-flex align-items-center" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div>{{ .Error }}</div>
+                    </div>
+                    {{ end }}
+
+                    <form method="POST" action="/auth/login">
+                        <!-- 账号输入框 -->
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">账号 / 工号</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-person text-primary"></i>
+                                </span>
+                                <input type="text" name="account" class="form-control border-start-0 ps-0 bg-light" 
+                                       placeholder="请输入您的学号或工号" required>
+                            </div>
+                        </div>
+
+                        <!-- 密码输入框 -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between">
+                                <label class="form-label text-muted small">密码</label>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-lock text-primary"></i>
+                                </span>
+                                <input type="password" name="password" class="form-control border-start-0 ps-0 bg-light" 
+                                       placeholder="请输入密码" required>
+                            </div>
+                        </div>
+
+                        <!-- 登录按钮 -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>立即登录
+                            </button>
+                        </div>
+
+                        <!-- 底部链接 -->
+                        <div class="text-center mt-3">
+                            <span class="text-muted small">还没有账号？</span>
+                            <a href="/auth/register" class="text-decoration-none fw-bold">去注册</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 底部版权 -->
+            <div class="text-center mt-4 text-muted small">
+                &copy; 2025 高校实验室管理中心
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

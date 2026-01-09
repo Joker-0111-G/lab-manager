@@ -1,0 +1,53 @@
+# --- 1. 机密与配置 (Cofigs & Secrets) ---
+# 【重要】屏蔽您的 config.yaml 文件，它包含所有密钥！
+configs/config.yaml
+
+# 屏蔽其他 .yaml 或 .yml 文件 (以防万一)
+*.yaml
+*.yml
+
+# 屏蔽 .env 环境文件
+.env
+*.env
+*.env.*
+!*.env.example
+
+
+# --- 2. Go (Go) ---
+# 编译后的可执行文件 (例如 ai-code-reviewer.exe)
+*.exe
+*.out
+ai-code-reviewer
+
+# Go 的依赖包目录 (如果您使用 go vendor)
+/vendor/
+
+# 构建产物目录
+/bin/
+/build/
+
+
+# --- 3. 操作系统 (OS Generated Files) ---
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+
+# --- 4. IDE (IDE Configuration) ---
+# GoLand
+.idea/
+
+# VSCode
+.vscode/
+
+
+# --- 5. 日志 (Logs) ---
+*.log
+*.log*

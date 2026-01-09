@@ -1,0 +1,43 @@
+{{ define "labs/lab_detail.html" }}
+{{ template "header" . }}
+
+<div class="card">
+    <div class="card-header">预约: {{ .Lab.Name }}</div>
+    <div class="card-body">
+        <form action="/reservations" method="POST">
+            <input type="hidden" name="lab_id" value="{{ .Lab.ID }}">
+            
+            <div class="row mb-3">
+                <div class="col">
+                    <label>开始时间</label>
+                    <input type="datetime-local" name="start_time" class="form-control" required>
+                </div>
+                <div class="col">
+                    <label>结束时间</label>
+                    <input type="datetime-local" name="end_time" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>座位号/区域</label>
+                {{ if eq .Role "teacher" }}
+                <input type="text" name="seats" class="form-control" placeholder="例如: 1-10 或 All">
+                <small class="text-muted">教师可批量输入或填写 'All' 全选</small>
+                {{ else }}
+                <input type="text" name="seats" class="form-control" placeholder="例如: 5-10">
+                <small class="text-muted">学生仅限单座</small>
+                {{ end }}
+            </div>
+
+            <div class="mb-3">
+                <label>申请理由</label>
+                <textarea name="reason" class="form-control" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">提交预约申请</button>
+        </form>
+    </div>
+</div>
+
+{{ template "footer" . }}
+{{ end }}

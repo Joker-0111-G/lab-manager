@@ -1,0 +1,191 @@
+{{ define "auth/register.html" }}
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 105vh;">
+        <div class="col-md-6 col-lg-5">
+            <!-- 头部标题 -->
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-primary">加入 Lab Manager</h2>
+                <p class="text-muted">创建您的账户以开始预约</p>
+            </div>
+
+            <!-- 注册卡片 -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    
+                    {{ if .Error }}
+                    <div class="alert alert-danger d-flex align-items-center" role="alert">
+                        <i class="bi bi-exclamation-octagon-fill me-2"></i>
+                        <div>{{ .Error }}</div>
+                    </div>
+                    {{ end }}
+                    
+                    <form method="POST" action="/auth/register">
+                        <!-- 1. 身份选择 (可视化按钮组) -->
+                        <div class="mb-4">
+                            <label class="form-label text-muted small mb-2">请选择您的身份</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="role" id="roleStudent" value="student" checked onclick="toggleTeacherCode()">
+                                    <label class="btn btn-outline-primary w-100 p-3 border-2 rounded-3 d-flex flex-column align-items-center gap-1" for="roleStudent">
+                                        <i class="bi bi-mortarboard fs-4"></i>
+                                        <span class="fw-bold">我是学生</span>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="role" id="roleTeacher" value="teacher" onclick="toggleTeacherCode()">
+                                    <label class="btn btn-outline-success w-100 p-3 border-2 rounded-3 d-flex flex-column align-items-center gap-1" for="roleTeacher">
+                                        <i class="bi bi-easel fs-4"></i>
+                                        <span class="fw-bold">我是教师</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 教师邀请码 (动态显示) -->
+                        <div class="mb-4 p-3 bg-danger-subtle border border-danger border-opacity-25 rounded-3" id="teacherCodeDiv" style="display: none;">
+                            <label class="form-label text-danger fw-bold small"><i class="bi bi-key-fill me-1"></i>教师邀请码 (需向管理员获取)</label>
+                            <input type="text" name="invite_code" class="form-control border-danger text-danger" placeholder="请输入教师专属密钥">
+                        </div>
+
+                        <!-- 3. 基础信息 -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">学号 / 工号</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-card-heading"></i></span>
+                                    <input type="text" name="account" class="form-control bg-light" required placeholder="例如: 2021001">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">真实姓名</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                    <input type="text" name="name" class="form-control bg-light" required placeholder="您的姓名">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. 邮箱与验证码 -->
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">电子邮箱 (QQ邮箱优先)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                <input type="email" id="email" name="email" class="form-control bg-light" required placeholder="example@qq.com">
+                                <button type="button" class="btn btn-dark" id="sendBtn" onclick="sendCode()">
+                                    <i class="bi bi-send me-1"></i>获取验证码
+                                </button>
+                            </div>
+                            <div id="emailMsg" class="form-text text-danger mt-1"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">邮箱验证码</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-shield-lock"></i></span>
+                                <input type="text" name="code" class="form-control bg-light" required placeholder="查看邮件输入6位数字">
+                            </div>
+                        </div>
+
+                        <!-- 5. 密码 -->
+                        <div class="mb-4">
+                            <label class="form-label text-muted small">设置密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                <input type="password" name="password" class="form-control bg-light" required placeholder="请设置登录密码">
+                            </div>
+                        </div>
+
+                        <!-- 提交按钮 -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                                <i class="bi bi-person-plus-fill me-2"></i>立即注册
+                            </button>
+                        </div>
+
+                        <!-- 底部链接 -->
+                        <div class="text-center">
+                            <span class="text-muted small">已经注册过了？</span>
+                            <a href="/auth/login" class="text-decoration-none fw-bold">直接登录</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4 pb-4 text-muted small">
+                &copy; 2025 高校实验室管理中心
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 切换邀请码输入框的显示/隐藏 (带淡入效果逻辑)
+function toggleTeacherCode() {
+    const isTeacher = document.getElementById('roleTeacher').checked;
+    const codeDiv = document.getElementById('teacherCodeDiv');
+    
+    if (isTeacher) {
+        // 使用 Bootstrap 类或简单的显示切换，配合 CSS 动画会更好，这里保持逻辑简单有效
+        codeDiv.style.display = 'block';
+        // 自动聚焦到邀请码输入框
+        codeDiv.querySelector('input').focus();
+    } else {
+        codeDiv.style.display = 'none';
+    }
+}
+
+// 发送验证码逻辑
+function sendCode() {
+    const email = document.getElementById('email').value;
+    const btn = document.getElementById('sendBtn');
+    const msg = document.getElementById('emailMsg');
+
+    if (!email) { 
+        msg.innerText = "请先输入邮箱地址"; 
+        document.getElementById('email').focus();
+        return; 
+    }
+    if (!email.includes('@')) { 
+        msg.innerText = "请输入有效的邮箱格式"; 
+        return; 
+    }
+
+    // UI 交互反馈
+    btn.disabled = true; 
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>发送中...'; 
+    msg.innerText = "";
+    
+    const formData = new FormData();
+    formData.append('email', email);
+
+    fetch('/auth/send-code', { method: 'POST', body: formData })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            msg.innerText = data.error; 
+            btn.disabled = false; 
+            btn.innerHTML = '<i class="bi bi-send me-1"></i>获取验证码';
+        } else {
+            // 成功提示
+            msg.innerHTML = '<span class="text-success"><i class="bi bi-check-circle me-1"></i>验证码已发送，请查收邮件</span>';
+            
+            let count = 60;
+            const timer = setInterval(() => {
+                count--; 
+                btn.innerText = count + "s后重发";
+                if (count <= 0) { 
+                    clearInterval(timer); 
+                    btn.disabled = false; 
+                    btn.innerHTML = '<i class="bi bi-send me-1"></i>获取验证码';
+                }
+            }, 1000);
+        }
+    }).catch(err => {
+        console.error(err);
+        msg.innerText = "网络错误，请稍后重试"; 
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-send me-1"></i>获取验证码';
+    });
+}
+</script>
+{{ end }}

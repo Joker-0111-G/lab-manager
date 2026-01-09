@@ -1,0 +1,170 @@
+{{ define "user/profile.html" }}
+{{ template "header" . }}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0 fw-bold text-secondary"><i class="bi bi-person-vcard me-2"></i>个人中心</h4>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/labs" class="text-decoration-none">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">个人资料</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div class="row g-4">
+            <!-- 左侧：头像与概览 -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-4 text-center h-100">
+                    <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center">
+                        <div class="position-relative mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold shadow-sm" 
+                                 style="width: 100px; height: 100px; font-size: 2.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <span id="avatar-initial">U</span>
+                            </div>
+                            <span class="position-absolute bottom-0 start-100 translate-middle badge rounded-pill bg-success border border-white p-2">
+                                <span class="visually-hidden">Active</span>
+                            </span>
+                        </div>
+                        
+                        <!-- 注意：这里改成了 .Profile.Name -->
+                        <h4 class="fw-bold mb-1" id="display-name">{{ .Profile.Name }}</h4>
+                        <p class="text-muted small mb-2">{{ .Profile.Email }}</p>
+                        
+                        <div class="mb-3">
+                            {{ if eq .Profile.Role "admin" }}
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-shield-lock-fill me-1"></i>系统管理员
+                            </span>
+                            {{ else if eq .Profile.Role "teacher" }}
+                            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-easel-fill me-1"></i>教师
+                            </span>
+                            {{ else }}
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-mortarboard-fill me-1"></i>学生
+                            </span>
+                            {{ end }}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light border-0 py-3 rounded-bottom-4">
+                        <small class="text-muted">注册时间: {{ .Profile.CreatedAt.Format "2006-01-02" }}</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：详细资料 -->
+            <div class="col-md-8">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0">
+                        <ul class="nav nav-tabs card-header-tabs" id="profileTab" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active fw-bold" id="info-tab" type="button">
+                                    <i class="bi bi-pencil-square me-2"></i>编辑资料
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body p-4">
+                        {{ if .Message }}
+                        <div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i> {{ .Message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {{ end }}
+                        {{ if .Error }}
+                        <div class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ .Error }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {{ end }}
+
+                        <form action="/profile" method="POST">
+                            <h6 class="text-muted text-uppercase small fw-bold mb-3">账号信息 (不可修改)</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">学号 / 工号</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-card-heading"></i></span>
+                                        <!-- 这里改为 .Profile.Account -->
+                                        <input type="text" class="form-control bg-light border-start-0 text-muted" value="{{ .Profile.Account }}" disabled>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">登录邮箱</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                                        <!-- 这里改为 .Profile.Email -->
+                                        <input type="text" class="form-control bg-light border-start-0 text-muted" value="{{ .Profile.Email }}" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h6 class="text-primary text-uppercase small fw-bold mb-3">基本资料</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">姓名</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-person"></i></span>
+                                        <!-- 这里改为 .Profile.Name -->
+                                        <input type="text" name="name" class="form-control" value="{{ .Profile.Name }}" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">联系电话</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-telephone"></i></span>
+                                        <!-- 这里改为 .Profile.Phone -->
+                                        <input type="text" name="phone" class="form-control" value="{{ .Profile.Phone }}">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">班级 / 部门</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-building"></i></span>
+                                        <!-- 这里改为 .Profile.ClassOrDept -->
+                                        <input type="text" name="class_or_dept" class="form-control" value="{{ .Profile.ClassOrDept }}" placeholder="例如: 计算机科学与技术2101班">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4 text-muted opacity-25">
+
+                            <h6 class="text-danger text-uppercase small fw-bold mb-3">安全设置</h6>
+                            <div class="mb-4">
+                                <label class="form-label">修改密码</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white text-danger"><i class="bi bi-key"></i></span>
+                                    <input type="password" name="new_password" class="form-control border-danger border-opacity-25" placeholder="如果不修改密码，请留空">
+                                </div>
+                                <div class="form-text">密码建议使用包含字母和数字的组合，长度不少于6位。</div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 pt-2">
+                                <button type="reset" class="btn btn-light rounded-pill px-4">重置</button>
+                                <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                                    <i class="bi bi-save me-1"></i>保存修改
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const name = document.getElementById("display-name").innerText.trim();
+        if (name.length > 0) {
+            document.getElementById("avatar-initial").innerText = name.charAt(0);
+        }
+    });
+</script>
+
+{{ template "footer" . }}
+{{ end }}
